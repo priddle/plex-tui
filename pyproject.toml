@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "plex-tui"
+version = "0.1.0"
+description = "Terminal UI for browsing and refreshing Plex libraries"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=8.0.0",
+    "plexapi>=4.15.0",
+]
+
+[project.scripts]
+plex-tui = "plex_tui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["plex_tui.py"]
